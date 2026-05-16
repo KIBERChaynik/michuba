@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мицуба — Японские суши и роллы</title>
+<link href="https://cdn.jsdelivr.net/npm/fontsource-noto-sans@4.5.0/index.css" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#0a0a0a;--bg2:#111;--bg3:#1a1a1a;--gold:#c9a84c;--gold2:#e0c068;
+--white:#f5f0eb;--text:#b8b0a5;--red:#8b2035;--red2:#a83248;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Noto Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.7}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1.2rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s ease}
+nav.scrolled{background:rgba(10,10,10,.95);backdrop-filter:blur(20px);padding:.8rem 3rem;box-shadow:0 2px 30px rgba(0,0,0,.5)}
+.nav-logo{font-size:1.6rem;font-weight:700;color:var(--white);text-decoration:none;letter-spacing:2px}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--text);text-decoration:none;font-size:.9rem;letter-spacing:1px;text-transform:uppercase;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{width:100%}
+.nav-phone{color:var(--gold);font-weight:600;text-decoration:none;font-size:.95rem;display:flex;align-items:center;gap:.5rem;transition:color .3s}
+.nav-phone:hover{color:var(--gold2)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.burger span{width:28px;height:2px;background:var(--white);transition:all .3s}
+.burger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.burger.active span:nth-child(2){opacity:0}
+.burger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* HERO */
+.hero{height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://image.qwenlm.ai/public_source/729be78a-17ba-4956-8c87-259316a9ca7e/164550b6d-715c-4632-934e-72973a646536.png') center/cover;filter:brightness(.35)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.4) 0%,rgba(10,10,10,.8) 100%)}
+.hero-content{text-align:center;z-index:2;padding:0 2rem}
+.hero-badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:.4rem 1.5rem;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:2rem;animation:fadeUp 1s .3s both}
+.hero h1{font-size:clamp(3rem,8vw,7rem);color:var(--white);font-weight:300;letter-spacing:8px;margin-bottom:.5rem;animation:fadeUp 1s .5s both}
+.hero h1 strong{font-weight:700;color:var(--gold)}
+.hero-sub{font-size:clamp(1rem,2vw,1.3rem);color:var(--text);letter-spacing:2px;margin-bottom:3rem;animation:fadeUp 1s .7s both}
+.hero-btns{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 1s .9s both}
+.btn{padding:.9rem 2.5rem;border:none;cursor:pointer;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;transition:all .4s;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem}
+.btn-primary{background:var(--gold);color:var(--bg);font-weight:600}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,168,76,.3)}
+.btn-outline{background:transparent;border:1px solid var(--white);color:var(--white)}
+.btn-outline:hover{background:var(--white);color:var(--bg)}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;animation:bounce 2s infinite}
+.hero-scroll svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:2}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
+
+/* SECTIONS */
+section{padding:6rem 3rem}
+.section-label{color:var(--gold);font-size:.75rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:.8rem;display:block}
+.section-title{font-size:clamp(2rem,4vw,3rem);color:var(--white);font-weight:300;letter-spacing:2px;margin-bottom:1rem}
+.section-title strong{font-weight:700}
+.section-desc{color:var(--text);max-width:600px;font-size:1rem;margin-bottom:3rem}
+.container{max-width:1200px;margin:0 auto}
+
+/* ABOUT */
+.about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-img{position:relative;border-radius:4px;overflow:hidden}
+.about-img img{width:100%;height:500px;object-fit:cover;display:block;transition:transform .6s}
+.about-img:hover img{transform:scale(1.03)}
+.about-img::after{content:'';position:absolute;inset:0;border:1px solid var(--gold);border-radius:4px;margin:1rem;pointer-events:none}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.stat{text-align:center;padding:1.5rem;border:1px solid rgba(201,168,76,.15);border-radius:4px}
+.stat-num{font-size:2rem;color:var(--gold);font-weight:700;display:block}
+.stat-label{font-size:.8rem;color:var(--text);letter-spacing:1px;text-transform:uppercase;margin-top:.3rem}
+
+/* FEATURES */
+.features{background:var(--bg)}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.feature-card{padding:2.5rem 2rem;background:var(--bg2);border:1px solid rgba(201,168,76,.1);border-radius:4px;text-align:center;transition:all .4s;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .4s}
+.feature-card:hover::before{transform:scaleX(1)}
+.feature-card:hover{transform:translateY(-5px);border-color:rgba(201,168,76,.3)}
+.feature-icon{font-size:2.5rem;margin-bottom:1.2rem;display:block}
+.feature-card h3{color:var(--white);font-size:1rem;font-weight:600;margin-bottom:.8rem;letter-spacing:1px}
+.feature-card p{font-size:.85rem;color:var(--text);line-height:1.8}
+
+/* MENU */
+.menu{background:var(--bg2)}
+.menu-tabs{display:flex;gap:.5rem;margin-bottom:3rem;flex-wrap:wrap}
+.menu-tab{padding:.7rem 1.8rem;background:transparent;border:1px solid rgba(201,168,76,.2);color:var(--text);cursor:pointer;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;transition:all .3s;border-radius:2px}
+.menu-tab.active,.menu-tab:hover{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.menu-card{background:var(--bg);border:1px solid rgba(201,168,76,.1);border-radius:6px;overflow:hidden;transition:all .4s;cursor:pointer}
+.menu-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.4);border-color:rgba(201,168,76,.3)}
+.menu-card-img{height:220px;overflow:hidden;position:relative}
+.menu-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.menu-card:hover .menu-card-img img{transform:scale(1.08)}
+.menu-card-tag{position:absolute;top:1rem;right:1rem;background:var(--gold);color:var(--bg);padding:.3rem .8rem;font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:2px}
+.menu-card-body{padding:1.5rem}
+.menu-card-body h3{color:var(--white);font-size:1.1rem;margin-bottom:.5rem;font-weight:600}
+.menu-card-body p{font-size:.85rem;color:var(--text);margin-bottom:1rem;line-height:1.7}
+.menu-card-footer{display:flex;justify-content:space-between;align-items:center}
+.menu-price{color:var(--gold);font-size:1.3rem;font-weight:700}
+.menu-price span{font-size:.8rem;color:var(--text);font-weight:400}
+.btn-add{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:1.2rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center}
+.btn-add:hover{background:var(--gold);color:var(--bg)}
+
+/* GALLERY */
+.gallery{background:var(--bg);padding-bottom:3rem}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:250px 250px;gap:1rem}
+.gallery-item{overflow:hidden;border-radius:4px;position:relative}
+.gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,10,10,.6));pointer-events:none}
+
+/* REVIEWS */
+.reviews{background:var(--bg2)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.review-card{background:var(--bg);border:1px solid rgba(201,168,76,.1);border-radius:6px;padding:2rem;transition:all .4s;position:relative}
+.review-card:hover{border-color:rgba(201,168,76,.3);transform:translateY(-3px)}
+.review-card::before{content:'"';position:absolute;top:1rem;right:1.5rem;font-size:4rem;color:rgba(201,168,76,.15);font-family:Georgia,serif;line-height:1}
+.review-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
+.review-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--red));display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700;font-size:1.1rem}
+.review-info h4{color:var(--white);font-size:.95rem;font-weight:600}
+.review-info .level{font-size:.75rem;color:var(--gold);letter-spacing:1px}
+.review-info .date{font-size:.75rem;color:var(--text);opacity:.6}
+.review-stars{display:flex;gap:2px;margin-bottom:1rem}
+.review-stars svg{width:14px;height:14px;fill:var(--gold)}
+.review-text{font-size:.9rem;color:var(--text);line-height:1.8;position:relative;z-index:1}
+
+/* CTA */
+.cta{background:var(--bg);text-align:center;position:relative;overflow:hidden}
+.cta-bg{position:absolute;inset:0;background:url('https://image.qwenlm.ai/public_source/729be78a-17ba-4956-8c87-259316a9ca7e/1b5684012-83db-4099-9bb1-665c2f27ee76.png') center/cover;filter:brightness(.2)}
+.cta-content{position:relative;z-index:2}
+.cta h2{font-size:clamp(2rem,4vw,3.5rem);color:var(--white);font-weight:300;letter-spacing:3px;margin-bottom:1rem}
+.cta h2 strong{font-weight:700;color:var(--gold)}
+.cta p{color:var(--text);max-width:500px;margin:0 auto 2rem;font-size:1.05rem}
+
+/* CONTACT */
+.contact{background:var(--bg2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.contact-info{display:flex;flex-direction:column;gap:2rem}
+.contact-item{display:flex;gap:1.2rem;align-items:flex-start}
+.contact-icon{width:50px;height:50px;border:1px solid rgba(201,168,76,.2);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-icon svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.contact-item h4{color:var(--white);font-size:.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:.3rem}
+.contact-item p,.contact-item a{color:var(--text);font-size:.95rem;text-decoration:none;transition:color .3s}
+.contact-item a:hover{color:var(--gold)}
+.contact-form{display:flex;flex-direction:column;gap:1.2rem}
+.form-group{position:relative}
+.form-group input,.form-group textarea{width:100%;padding:1rem 1.2rem;background:var(--bg);border:1px solid rgba(201,168,76,.15);color:var(--white);font-size:.9rem;font-family:inherit;border-radius:4px;transition:border-color .3s;outline:none}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group textarea{height:120px;resize:vertical}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--text);opacity:.5}
+.btn-submit{padding:1rem 2.5rem;background:var(--gold);color:var(--bg);border:none;font-size:.9rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .4s;border-radius:4px;font-family:inherit}
+.btn-submit:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,168,76,.3)}
+
+/* MAP */
+.map-container{margin-top:3rem;border-radius:6px;overflow:hidden;border:1px solid rgba(201,168,76,.15);height:350px;position:relative;background:var(--bg3)}
+.map-container iframe{width:100%;height:100%;border:none;filter:invert(1) hue-rotate(180deg) brightness(.8) contrast(1.1);opacity:.8}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid rgba(201,168,76,.1);padding:3rem}
+.footer-content{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.footer-logo{font-size:1.4rem;font-weight:700;color:var(--white);letter-spacing:2px}
+.footer-logo span{color:var(--gold)}
+.footer-links{display:flex;gap:2rem;list-style:none}
+.footer-links a{color:var(--text);text-decoration:none;font-size:.85rem;transition:color .3s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{color:var(--text);font-size:.8rem;opacity:.6}
+.footer-social{display:flex;gap:1rem}
+.footer-social a{width:40px;height:40px;border:1px solid rgba(201,168,76,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s;text-decoration:none}
+.footer-social a:hover{background:var(--gold);border-color:var(--gold)}
+.footer-social a svg{width:18px;height:18px;fill:var(--text);transition:fill .3s}
+.footer-social a:hover svg{fill:var(--bg)}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.25,.46,.45,.94)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* MOBILE NAV */
+.mobile-menu{position:fixed;top:0;right:-100%;width:100%;height:100vh;background:rgba(10,10,10,.98);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:right .4s ease}
+.mobile-menu.open{right:0}
+.mobile-menu a{color:var(--white);text-decoration:none;font-size:1.5rem;letter-spacing:3px;text-transform:uppercase;transition:color .3s}
+.mobile-menu a:hover{color:var(--gold)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+.features-grid{grid-template-columns:repeat(2,1fr)}
+.menu-grid{grid-template-columns:repeat(2,1fr)}
+.gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}
+.gallery-item:nth-child(1){grid-column:span 2;grid-row:span 1;height:300px}
+.gallery-item{height:200px}
+}
+@media(max-width:768px){
+nav{padding:1rem 1.5rem}
+nav.scrolled{padding:.8rem 1.5rem}
+.nav-links,.nav-phone{display:none}
+.burger{display:flex}
+section{padding:4rem 1.5rem}
+.about-grid{grid-template-columns:1fr;gap:2rem}
+.about-img img{height:300px}
+.about-stats{grid-template-columns:repeat(3,1fr);gap:1rem}
+.features-grid{grid-template-columns:1fr}
+.menu-grid{grid-template-columns:1fr}
+.reviews-grid{grid-template-columns:1fr}
+.contact-grid{grid-template-columns:1fr}
+.gallery-grid{grid-template-columns:1fr}
+.gallery-item:nth-child(1){grid-column:span 1}
+.gallery-item{height:200px}
+.hero h1{letter-spacing:4px}
+.footer-content{flex-direction:column;text-align:center}
+.footer-links{flex-wrap:wrap;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">МИЦУ<span>БА</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#features">Преимущества</a></li>
+    <li><a href="#menu">Меню</a></li>
+    <li><a href="#gallery">Галерея</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <a href="tel:+79585880780" class="nav-phone">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    +7 (958) 588-07-80
+  </a>
+  <div class="burger" id="burger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">О нас</a>
+  <a href="#features" onclick="closeMobile()">Преимущества</a>
+  <a href="#menu" onclick="closeMobile()">Меню</a>
+  <a href="#gallery" onclick="closeMobile()">Галерея</a>
+  <a href="#reviews" onclick="closeMobile()">Отзывы</a>
+  <a href="#contact" onclick="closeMobile()">Контакты</a>
+  <a href="tel:+79585880780" style="color:var(--gold)">+7 (958) 588-07-80</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Японская кухня</div>
+    <h1><strong>Мицуба</strong></h1>
+    <p class="hero-sub">Искусство суши и роллов на ул. Аксакова</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary">Наше меню</a>
+      <a href="tel:+79585880780" class="btn btn-outline">Заказать</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <svg viewBox="0 0 24 24"><path d="M7 13l5 5 5-5M7 7l5 5 5-5"/></svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img reveal">
+        <img src="https://image.qwenlm.ai/public_source/729be78a-17ba-4956-8c87-259316a9ca7e/19b296b35-5166-4f8e-aadb-ce78b71d89f0.png" alt="Интерьер Мицуба">
+      </div>
+      <div class="reveal reveal-delay-2">
+        <span class="section-label">О ресторане</span>
+        <h2 class="section-title">Традиции <strong>японской кухни</strong></h2>
+        <p class="section-desc">Мицуба — это место, где каждый ролл создаётся с вниманием к деталям. Мы используем только свежайшие ингредиенты и традиционные рецепты, чтобы подарить вам незабываемый вкус настоящей Японии.</p>
+        <p class="section-desc">Наши повара — мастера с многолетним опытом, которые превращают каждое блюдо в произведение искусства. Мы гордимся качеством нашей рыбы и идеальным балансом вкусов.</p>
+        <div class="about-stats">
+          <div class="stat reveal reveal-delay-1">
+            <span class="stat-num" data-target="1500">0</span>
+            <span class="stat-label">Довольных гостей</span>
+          </div>
+          <div class="stat reveal reveal-delay-2">
+            <span class="stat-num" data-target="50">0</span>
+            <span class="stat-label">Позиций в меню</span>
+          </div>
+          <div class="stat reveal reveal-delay-3">
+            <span class="stat-num" data-target="5">0</span>
+            <span class="stat-label">Лет опыта</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem">
+      <span class="section-label reveal">Почему мы</span>
+      <h2 class="section-title reveal">Наши <strong>преимущества</strong></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal reveal-delay-1">
+        <span class="feature-icon">🐟</span>
+        <h3>Свежая рыба</h3>
+        <p>Ежедневные поставки свежайшей рыбы и морепродуктов напрямую от проверенных поставщиков</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <span class="feature-icon">👨‍🍳</span>
+        <h3>Мастера суши</h3>
+        <p>Наши повара — профессионалы с многолетним опытом приготовления японских блюд</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <span class="feature-icon">🚀</span>
+        <h3>Быстрая доставка</h3>
+        <p>Доставляем ваш заказ в кратчайшие сроки, чтобы вы наслаждались свежими суши</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-4">
+        <span class="feature-icon"></span>
+        <h3>Атмосфера</h3>
+        <p>Уютный интерьер в японском стиле для незабываемого гастрономического опыта</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:2rem">
+      <span class="section-label reveal">Откройте для себя</span>
+      <h2 class="section-title reveal">Наше <strong>меню</strong></h2>
+      <p class="section-desc reveal" style="margin:0 auto 3rem">Каждое блюдо — это гармония вкуса и эстетики, созданная с любовью</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" data-tab="all">Все</button>
+      <button class="menu-tab" data-tab="rolls">Роллы</button>
+      <button class="menu-tab" data-tab="sushi">Суши</button>
+      <button class="menu-tab" data-tab="sets">Сеты</button>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+      <div class="menu-card reveal" data-category="rolls">
+        <div class="menu-card-img">
+          <img src="https://image.qwenlm.ai/public_source/729be78a-17ba-4956-8c87-259316a9ca7e/1f850b967-e212-474a-aefc-378b72feb91d.png" alt="Филадельфия">
+          <span class="menu-card-tag">Хит</span>
+        </div>
+        <div class="menu-card-body">
+          <h3>Филадельфия Делюкс</h3>
+          <p>Лосось, сливочный сыр, огурец, авокадо, унаги соус</p>
+          <div class="menu-card-footer">
+            <span class="menu-price">520 <span>₽</span></span>
+            <button class="btn-add" title="В корзину">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal reveal-delay-1" data-category="rolls">
+        <div class="menu-card-img">
+          <img src="https://image.qwenlm.ai/public_source/729be78a-17ba-4956-8c87-259316a9ca7e/180c217d4-f6b8-47d3-bb37-36232c18c24b.png" alt="Дракон">
+          <span class="menu-card-tag">Новинка</span>
+        </div>
+        <div class="menu-card-body">
+          <h3>Дракон Ролл</h3>
+          <p>Угорь, креветка, авокадо, кунжут, спайси соус</p>
+          <div class="menu-card-footer">
+            <span class="menu-price">680 <span>₽</span></span>
+            <button class="btn-add" title="В корзину">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal reveal-delay-2" data-category="sushi">
+        <div class="menu-card-img">
+          <img src="https://image.qwenlm.ai/public_source/729be78a-17ba-4956-8c87-259316a9ca7e/164550b6d-715c-4632-934e-72973a646536.png" alt="Суши ассорти">
+        </div>
+        <div class="menu-card-body">
+          <h3>Суши Ассорти</h3>
+          <p>Набор из 8 нигири: лосось, тунец, угорь, креветка</p>
+          <div class="menu-card-footer">
+            <span class="menu-price">890 <span>₽</span></span>
+            <button class="btn-add" title="В корзину">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal" data-category="sets">
+        <div class="menu-card-img">
+          <img src="https://image.qwenlm.ai/public_source/729be78a-17ba-4956-8c87-259316a9ca7e/18987b8a1-13d9-44d3-97ba-66e32caeebb7.png" alt="Сет Мицуба">
+          <span class="menu-card-tag">Популярное</span>
+        </div>
+        <div class="menu-card-body">
+          <h3>Сет «Мицуба»</h3>
+          <p>Филадельфия, Дракон, Калифорния, суши ассорти — 32 шт</p>
+          <div class="menu-card-footer">
+            <span class="menu-price">1 890 <span>₽</span></span>
+            <button class="btn-add" title="В корзину">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal reveal-delay-1" data-category="rolls">
+        <div class="menu-card-img">
+          <img src="https://avatars.mds.yandex.net/get-altay/16749408/2a00000197f33cf6656e13f2e557b8e86a5a/XXXL" alt="Спайси лосось">
+        </div>
+        <div class="menu-card-body">
+          <h3>Спайси Лосось</h3>
+          <p>Лосось темпура, сливочный сыр, спайси соус, зелёный лук</p>
+          <div class="menu-card-footer">
+            <span class="menu-price">480 <span>₽</span></span>
+            <button class="btn-add" title="В корзину">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal reveal-delay-2" data-category="sets">
+        <div class="menu-card-img">
+          <img src="https://avatars.mds.yandex.net/get-altay/16410529/2a00000197bc5c47ae35436f0f2c3b960f8d/XXXL" alt="Сет для двоих">
+          <span class="menu-card-tag">Выгодно</span>
+        </div>
+        <div class="menu-card-body">
+          <h3>Сет «Для двоих»</h3>
+          <p>Филадельфия, Калифорния, овощной ролл — 24 шт</p>
+          <div class="menu-card-footer">
+            <span class="menu-price">1 450 <span>₽</span></span>
+            <button class="btn-add" title="В корзину">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem">
+      <span class="section-label reveal">Галерея</span>
+      <h2 class="section-title reveal">Наши <strong>блюда</strong></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="https://image.qwenlm.ai/public_source/729be78a-17ba-4956-8c87-259316a9ca7e/164550b6d-715c-4632-934e-72973a646536.png" alt="Суши">
+      </div>
+      <div class="gallery-item reveal reveal-delay-1">
+        <img src="https://image.qwenlm.ai/public_source/729be78a-17ba-4956-8c87-259316a9ca7e/1f850b967-e212-474a-aefc-378b72feb91d.png" alt="Роллы">
+      </div>
+      <div class="gallery-item reveal reveal-delay-2">
+        <img src="https://image.qwenlm.ai/public_source/729be78a-17ba-4956-8c87-259316a9ca7e/180c217d4-f6b8-47d3-bb37-36232c18c24b.png" alt="Нигири">
+      </div>
+      <div class="gallery-item reveal reveal-delay-3">
+        <img src="https://image.qwenlm.ai/public_source/729be78a-17ba-4956-8c87-259316a9ca7e/18987b8a1-13d9-44d3-97ba-66e32caeebb7.png" alt="Сеты">
+      </div>
+      <div class="gallery-item reveal reveal-delay-4">
+        <img src="https://avatars.mds.yandex.net/get-altay/16749408/2a00000197f33cf6656e13f2e557b8e86a5a/XXXL" alt="Японская кухня">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem">
+      <span class="section-label reveal">Отзывы</span>
+      <h2 class="section-title reveal">Что говорят <strong>наши гости</strong></h2>
+      <p class="section-desc reveal" style="margin:0 auto 3rem">Реальные отзывы от наших постоянных клиентов</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-header">
+          <div class="review-avatar">К</div>
+          <div class="review-info">
+            <h4>Кирилл Соляник</h4>
+            <span class="level">Знаток города 3 уровня</span>
+            <div class="date">9 мая</div>
+          </div>
+        </div>
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-text">Хорошие суши, советую всем! Много раз заказывал, всегда всё нравится!</p>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#4a90d9,#2c5f8a)">P</div>
+          <div class="review-info">
+            <h4>Polrk</h4>
+            <span class="level">Знаток города 4 уровня</span>
+            <div class="date">3 мая</div>
+          </div>
+        </div>
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-text">Самые вкусные роллы!</p>
+      </div>
+      <div class="review-card reveal reveal-delay-4">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#6b5ce7,#4a3db5)">П</div>
+          <div class="review-info">
+            <h4>ПААЭ</h4>
+            <span class="level">Знаток города 2 уровня</span>
+            <div class="date">29 апреля</div>
+          </div>
+        </div>
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-text">Очень впечатлён качеством суши в этом месте. Рыба свежая, рис не слипшийся, а баланс вкусов просто идеальный — ни слишком солёно, ни пресно. Отдельно отмечу аккуратную подачу.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-content">
+    <span class="section-label reveal">Закажите сейчас</span>
+    <h2 class="reveal">Попробуйте <strong>лучшие суши</strong> в городе</h2>
+    <p class="reveal">Свежие ингредиенты, мастерство повара и любовь к делу — всё, что нужно для идеального блюда</p>
+    <a href="tel:+79585880780" class="btn btn-primary reveal" style="font-size:1rem;padding:1.1rem 3rem">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Позвонить: +7 (958) 588-07-80
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem">
+      <span class="section-label reveal">Контакты</span>
+      <h2 class="section-title reveal">Свяжитесь <strong>с нами</strong></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item reveal">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4>Адрес</h4>
+            <p>ул. Аксакова, 112</p>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-1">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <h4>Телефон</h4>
+            <a href="tel:+79585880780">+7 (958) 588-07-80</a>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-2">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <h4>Время работы</h4>
+            <p>Пн–Вс: 10:00 – 22:00</p>
+          </div>
+        </div>
+        <div class="map-container reveal reveal-delay-3">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2000!2d36.2!3d50.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z0YPQuy4g0JrQuNC90YHQstCw!5e0!3m2!1sru!2sru" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="contact-form reveal reveal-delay-2">
+        <h3 style="color:var(--white);font-size:1.3rem;margin-bottom:.5rem;font-weight:600">Напишите нам</h3>
+        <p style="color:var(--text);font-size:.9rem;margin-bottom:1.5rem">Оставьте заявку и мы свяжемся с вами в ближайшее время</p>
+        <div class="form-group">
+          <input type="text" placeholder="Ваше имя" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" placeholder="Телефон" required>
+        </div>
+        <div class="form-group">
+          <input type="email" placeholder="Email">
+        </div>
+        <div class="form-group">
+          <textarea placeholder="Ваше сообщение..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitForm(this)">Отправить заявку</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-logo">МИЦУ<span>БА</span></div>
+    <ul class="footer-links">
+      <li><a href="#about">О нас</a></li>
+      <li><a href="#menu">Меню</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+    <div class="footer-social">
+      <a href="#" title="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </a>
+      <a href="#" title="Telegram">
+        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      </a>
+      <a href="#" title="VK">
+        <svg viewBox="0 0 24 24"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.862-.525-2.049-1.714-1.033-1.01-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.12-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.27-1.422 2.18-3.61 2.18-3.61.119-.254.322-.491.762-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.049.17.49-.085.744-.576.744z"/></svg>
+      </a>
+    </div>
+    <span class="footer-copy">© 2026 Мицуба. Все права защищены.</span>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>50);
+});
+
+// BURGER
+const burger=document.getElementById('burger');
+const mobileMenu=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>{
+  burger.classList.toggle('active');
+  mobileMenu.classList.toggle('open');
+});
+function closeMobile(){
+  burger.classList.remove('active');
+  mobileMenu.classList.remove('open');
+}
+
+// REVEAL ON SCROLL
+const reveals=document.querySelectorAll('.reveal');
+const revealObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+reveals.forEach(el=>revealObserver.observe(el));
+
+// COUNTER ANIMATION
+const counters=document.querySelectorAll('.stat-num');
+let counterStarted=false;
+const counterObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting&&!counterStarted){
+      counterStarted=true;
+      counters.forEach(counter=>{
+        const target=parseInt(counter.dataset.target);
+        const duration=2000;
+        const step=target/(duration/16);
+        let current=0;
+        const timer=setInterval(()=>{
+          current+=step;
+          if(current>=target){
+            current=target;
+            clearInterval(timer);
+          }
+          counter.textContent=Math.floor(current).toLocaleString();
+          if(target===50)counter.textContent+='+';
+          if(target===1500)counter.textContent+='+';
+        },16);
+      });
+    }
+  });
+},{threshold:0.5});
+counters.forEach(c=>counterObserver.observe(c));
+
+// MENU TABS
+const tabs=document.querySelectorAll('.menu-tab');
+const cards=document.querySelectorAll('.menu-card');
+tabs.forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    tabs.forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const cat=tab.dataset.tab;
+    cards.forEach(card=>{
+      if(cat==='all'||card.dataset.category===cat){
+        card.style.display='block';
+        setTimeout(()=>{card.style.opacity='1';card.style.transform='translateY(0)'},50);
+      }else{
+        card.style.opacity='0';
+        card.style.transform='translateY(20px)';
+        setTimeout(()=>{card.style.display='none'},300);
+      }
+    });
+  });
+});
+
+// ADD TO CART ANIMATION
+document.querySelectorAll('.btn-add').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    this.textContent='✓';
+    this.style.background='var(--gold)';
+    this.style.color='var(--bg)';
+    this.style.transform='scale(1.2)';
+    setTimeout(()=>{
+      this.textContent='+';
+      this.style.background='transparent';
+      this.style.color='var(--gold)';
+      this.style.transform='scale(1)';
+    },1500);
+  });
+});
+
+// FORM SUBMIT
+function submitForm(btn){
+  const inputs=document.querySelectorAll('.contact-form input, .contact-form textarea');
+  let valid=true;
+  inputs.forEach(inp=>{
+    if(inp.required&&!inp.value.trim()){
+      inp.style.borderColor='#e74c3c';
+      valid=false;
+    }else{
+      inp.style.borderColor='rgba(201,168,76,.15)';
+    }
+  });
+  if(valid){
+    btn.textContent='✓ Отправлено!';
+    btn.style.background='#27ae60';
+    inputs.forEach(inp=>inp.value='');
+    setTimeout(()=>{
+      btn.textContent='Отправить заявку';
+      btn.style.background='var(--gold)';
+    },3000);
+  }
+}
+
+// SMOOTH SCROLL FOR NAV LINKS
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+  anchor.addEventListener('click',function(e){
+    e.preventDefault();
+    const target=document.querySelector(this.getAttribute('href'));
+    if(target){
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+});
+
+// PARALLAX HERO
+window.addEventListener('scroll',()=>{
+  const hero=document.querySelector('.hero-bg');
+  if(hero){
+    const scrolled=window.scrollY;
+    hero.style.transform=`translateY(${scrolled*0.3}px)`;
+  }
+});
+</script>
+</body>
+</html>
